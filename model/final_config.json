@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "pix_mean": 0.5076167150399875,
+  "pix_std": 0.2551460686137398,
+  "input_size": 48,
+  "final_experiment": "E6_aug_50ep",
+  "seed": 43,
+  "test_accuracy": 61.13123432711062
+}
