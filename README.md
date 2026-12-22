@@ -27,7 +27,7 @@ PyTorch is NOT needed for the webcam app. It is only needed to re-run the notebo
 ## Run the webcam application
 Keep `final_weights.npz`, `final_config.json`, `numpy_cnn.py` and `hud.py` next to the script.
 
-    python realtime_fer_numpy.py
+python application/realtime_fer_numpy.py
 
 Options:
 
