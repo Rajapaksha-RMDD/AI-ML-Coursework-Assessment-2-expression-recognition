@@ -11,4 +11,3 @@ results/
   final/          test_metrics.csv, confusion_matrix.png                  (notebook 04, E6 seed 43, test set)
 ```
 
-Raw run files from Google Drive (`FER_project/run1`) can be added here: `results.csv` and `histories.json` to `improvements/`.
