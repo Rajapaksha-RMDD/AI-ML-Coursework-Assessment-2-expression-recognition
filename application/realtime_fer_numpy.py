@@ -1,5 +1,7 @@
 
+
 import argparse, json, time
+from pathlib import Path
 from collections import deque
 
 import cv2
@@ -10,15 +12,18 @@ from hud import draw_face, draw_panel
 
 
 def preprocess(face_gray, mean, std):
-   
+    """Gray crop -> 48x48 -> [0,1] -> normalise with the TRAINING mean/std -> array (48,48)."""
     face = cv2.resize(face_gray, (48, 48), interpolation=cv2.INTER_AREA)
     return (face.astype(np.float32) / 255.0 - mean) / std
 
 
+MODEL_DIR = Path(__file__).resolve().parent.parent / "model"      
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="final_weights.npz")
-    ap.add_argument("--config", default="final_config.json")
+    ap.add_argument("--model", default=str(MODEL_DIR / "final_weights.npz"))
+    ap.add_argument("--config", default=str(MODEL_DIR / "final_config.json"))
     ap.add_argument("--camera", type=int, default=0, help="webcam index (try 1 if 0 fails)")
     ap.add_argument("--smooth", type=int, default=5, help="average probabilities over N frames (1 = off)")
     ap.add_argument("--record", default="", help="optional output .mp4 to record the annotated video")
@@ -34,7 +39,7 @@ def main():
 
     cap = cv2.VideoCapture(args.camera)
     if not cap.isOpened():
-        raise RuntimeError(f"Cannt open webcam {args.camera}. Try --camera 1.")
+        raise RuntimeError(f"Cannot open webcam {args.camera}. Try --camera 1.")
     writer = None
     if args.record:
         writer = cv2.VideoWriter(args.record, cv2.VideoWriter_fourcc(*"mp4v"), 20,
@@ -42,7 +47,7 @@ def main():
 
     history = deque(maxlen=max(1, args.smooth))
     t_prev, fps = time.time(), 0.0
-    win = "real-time expression recognition"
+    win = "FER2013 real-time expression recognition"
 
     while True:
         ok, frame = cap.read()
